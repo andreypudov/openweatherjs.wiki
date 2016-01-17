@@ -11,8 +11,67 @@ Download the latest version here:
 * [https://github.com/andreypudov/OpenWeatherJS/tree/master/build](https://github.com/andreypudov/OpenWeatherJS/tree/master/build)
 
 Then include the library in your project:
-`<!-- OpenWeatherJS - target library -->`
 `<script src='../pathToFile/OpenWeatherJS.js'></script>`
 
 If you want the full repository including tests you can clone the entire repository:
 * [https://github.com/andreypudov/OpenWeatherJS](https://github.com/andreypudov/OpenWeatherJS)
+
+# Using
+### Initialising
+When initialising the library we are calling the options class that stores data required for our API Calls. For every call to OpenWeatherMap you need an API Key which you can retrieve if you register at their site. 
+In this piece of code we are setting the Key the library should use for calls to the API and also which units the temperature should be counted in. Default is Kelvin.
+```
+    var options = OpenWeatherJS.Options.getInstance();
+    options.setKey('2de143494c0b295cca9337e1e96b00e0');
+    options.setUnits(OpenWeatherJS.Units.DEFAULT);
+```
+### Choosing a target location
+When getting the weather report the library needs to know which location it should retrieve the reports for. We choose a location by creating a new Location object.
+```
+var location = new OpenWeatherJS.Location.getByName('London','UK');
+```
+Location can also be set by calling getById, getByCoordinates and getByZip. A full supported city list can be downloaded at http://openweathermap.org/current
+
+### Getting the current weather
+When getting the current weather you are getting the weather through an asynchronous call, that means you do not know when the request will be returned back, thats why we have to use a callback function. The second callback functions is the one called when an error occur calling the API:
+```
+var report = OpenWeatherJS.CurrentWeather.getWeather(location, 
+        function(entry, request) {
+            //API Call success
+
+            OpenWeatherJS.WeatherCondition[entry.getWeatherCondition()]
+            entry.getWeatherDescription();
+            entry.getWeatherIconId();
+
+            entry.getTemperature();
+            entry.getPressure();
+            entry.getHumidity();
+
+            entry.getMinimum();
+            entry.getMaximum();
+
+            entry.getSeaLevelPressure();
+            entry.getGroundLevelPressure();
+
+            entry.getWindSpeed();
+            entry.getWindDirection();
+
+            entry.getCloudiness();
+            entry.getRainVolume();
+            entry.getSnowVolume();
+
+            entry.getLocation().getId();
+            entry.getLocation().getName();
+            entry.getLocation().getLatitude();
+            entry.getLocation().getLongitude();
+            entry.getLocation().getCountry();
+
+            entry.getTime();
+        }.bind(this), 
+        function(request, message) {
+            //API Call Failed
+        }.bind(this));
+```
+All the values here can be used however you want. Now you have the current weather data for the specified location and inside this callback function you could for example make a jQuery statement that for example adds the temperature to a paragraph.
+
+### Getting weekly forecast
