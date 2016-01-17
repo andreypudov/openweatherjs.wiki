@@ -75,3 +75,52 @@ var report = OpenWeatherJS.CurrentWeather.getWeather(location,
 All the values here can be used however you want. Now you have the current weather data for the specified location and inside this callback function you could for example make a jQuery statement that for example adds the temperature to a paragraph.
 
 ### Getting weekly forecast
+You might not only want to retrieve the current weather but display a weather forecast for the upcoming week. We have got that covered to and its just as simple as working with the current weather. The only difference is that the returned entry is not an WeatherEntry object that we can directly call like entry.getTemperature() entry is now returned as an Array of WeatherEntries. 
+```
+var report = OpenWeatherJS.CurrentWeather.getWeather(location, 
+        function(entry, request) {
+            //API Call success
+
+            //getReport()[0] returns the first WeatherEntry in the report.
+            entry.getReport()[0].getWeatherDescription();
+            entry.getReport()[0].getWeatherIconId();
+
+            entry.getReport()[0].getTemperature();
+            entry.getReport()[0].getPressure();
+            entry.getReport()[0].getHumidity();
+
+            entry.getReport()[0].getMinimum();
+            entry.getReport()[0].getMaximum();
+
+            entry.getReport()[0].getSeaLevelPressure();
+            entry.getReport()[0].getGroundLevelPressure();
+
+            entry.getReport()[0].getWindSpeed();
+            entry.getReport()[0].getWindDirection();
+
+            entry.getReport()[0].getCloudiness();
+            entry.getReport()[0].getRainVolume();
+            entry.getReport()[0].getSnowVolume();
+
+            entry.getReport()[0].getLocation().getId();
+            entry.getReport()[0].getLocation().getName();
+            entry.getReport()[0].getLocation().getLatitude();
+            entry.getReport()[0].getLocation().getLongitude();
+            entry.getReport()[0].getLocation().getCountry();
+
+            entrygetReport()[0]..getTime();
+
+           //We can also select a specific day of the week (Day 0-6) and get all entries from that day
+           dayEntries = entry.getByDay(1);
+
+           //Looking at the time for all entries in the first day of the week.
+           for (var x = 0; x <= dayEntries.length-1; x++) {
+               dayEntries[x].time
+           }
+
+        }.bind(this), 
+        function(request, message) {
+            //API Call Failed
+        }.bind(this));
+```
+So you can also look at specific days by calling entry.getDay(). Remember the entry i used for this example is not the same object as in the current weather example. This entry is a WeatherReport (An Array of WeatherEntries) and the one in current weather is one WeatherEntry.
